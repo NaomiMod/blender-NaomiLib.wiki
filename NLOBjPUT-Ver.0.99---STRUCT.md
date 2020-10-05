@@ -1,9 +1,6 @@
-#  NaomiLib NLOBjput Ver.0.99 - STRUCT
+#  Header STRUCT
 
-_________________________________________
 
-NaomiLib | NLOBJPUT Ver 0.99 | By Vincent on 12/09/2020 
-_________________________________________
 
 
 Address	"Length (hex)"	Description	Value
