@@ -1,8 +1,5 @@
 #  Header STRUCT
 
-
-
-
 Address	"Length (hex)"	Description	Value
 	
 0x0	08	"Naomi Lib Model header (fixed)" : 01 00 00 00 01 00 00 00
@@ -21,11 +18,15 @@ Address	"Length (hex)"	Description	Value
 0x4E	02	"GREEN"
 0x52	02	"BLUE"
 
+#  Mesh STRUCT
+
 0x64	02	"Mesh 1 Vertex data lenght"
 
 0x68	08	"Polygon instructions"
 0x68	01	"Polygon type ( X1 Draw both faces / X2 Draw only front)"	
 0x6C	01	"Polygon header, total vertex of faces) 
+
+#  Vertex STRUCT
 
 Vertex Type A:
 
@@ -47,6 +48,7 @@ Vertex Type B (pointer to another Vertex):
 
 0x4    04    "Vertex Pointer offset"  (To find the target offset:  "current Vertex Type B offset - ( FF FF FF F8 - Pointer data)".‬
 
+#  Mesh append STRUCT
 
 After Mesh 1:
 
@@ -65,4 +67,4 @@ _______
 
 Notes:
 
-If you are using this for your projects, give due credit!
+If you are using this for your projects, give due credit to Vincent!
