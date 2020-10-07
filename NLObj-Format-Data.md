@@ -81,16 +81,17 @@ Face building formula is based on incremental vertex sequence: `(0, 1, 2)` `(1, 
 
 # Type B Vertex Struct:
 
-* Please note, Type B acts as a link to an existing vertex.
+* Please note, Type B acts as a pointer to an existing vertex.
 
-To find the target offset:`current Vertex Type B offset - ( FF FF FF F8 - Pointer data)`
+To find target offset:`current Vertex Type B offset - ( FF FF FF F8 - Vertex Pointer)`
+
 
 
 | Address         | Length (hex) | Description                                                  |
 | ----------------|--------------|------------------------------------------------------------- |
 | 0x0	          | 08           |  Vertex Type B                                               |
 | 0x0	          | 04           |  NaN value to detect Type B (XX XX **FF 5F** or XX XX **FE 5F**)  |
-| 0x4	          | 04           |  Pointer Data                                                |
+| 0x4	          | 04           |  Vertex Pointer                                                |
 
 
 # Model End Struct:
