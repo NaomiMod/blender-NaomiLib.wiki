@@ -96,5 +96,3 @@ _______
 Notes:
 
 If you are using this for your projects, give due credits to Vincent!
-
-Welcome to the blender-NaomiLib wiki!
