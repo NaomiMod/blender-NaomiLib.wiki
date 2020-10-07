@@ -1,4 +1,24 @@
-#  Header STRUCT
+NlObj format is a triangle strips oriented format, that does not require face data to build model geometry. 
+The general face building formula based on vertex sequence can be simplified as: `(0, 1, 2)` `(1, 2, 3)` `(2, 3, 4)`...
+
+Each model is created with the following stucture:
+
+`Model Header` --> `Mesh Struct` -->
+`Polygon 1 Header` --> `Vertex 1 Struct` --> `Polygon 2 Header` --> `Vertex 2 Struct`...
+
+Upon Mesh reaches specified lenght in Mesh struct, therefore it is concluded, one of these scenarios will happen:
+
+* New Mesh Struct is appended, with relative Polygon Headers and Vertex Structs following up.
+
+OR 
+
+* Model End Struct
+
+
+
+
+
+#  Header
 
 | Address         | Length (hex) | Description                                                  |
 | ----------------|--------------| -------------------------------------------------------------|
@@ -10,7 +30,7 @@
 
 
 
-# Mesh STRUCT
+# Mesh Struct
 
 | Address         | Length (hex) | Description                                                  |
 | ----------------|--------------|------------------------------------------------------------- |
@@ -28,7 +48,7 @@
 
 
 
-# Vertex List Header
+# Polygon Header
 
 | Address         | Length (hex) | Description                                                  |
 | ----------------|--------------|------------------------------------------------------------- | 
@@ -62,7 +82,7 @@
 | 0x4	          | 04           |  Pointer Data                                                |
 
 
-# Model End Stuct:
+# Model End Struct:
 
 | Address         | Length (hex) | Description                                                  |
 | ----------------|--------------|------------------------------------------------------------- | 
