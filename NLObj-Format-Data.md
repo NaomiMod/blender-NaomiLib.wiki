@@ -1,7 +1,8 @@
-NlObj format is a triangle strips oriented format, that does not require face data to build model geometry. 
-The general face building formula based on vertex sequence can be simplified as: `(0, 1, 2)` `(1, 2, 3)` `(2, 3, 4)`...
+NlObj format is a triangle strips oriented format, that does not require face data to build model geometry.
 
-Each model is created with the following stucture:
+#  Data Structure
+
+Each model is created by following this sequence:
 
 `Model Header` --> `Mesh Struct` -->
 `Polygon 1 Header` --> `Vertex 1 Struct` --> `Polygon 2 Header` --> `Vertex 2 Struct`...
@@ -13,6 +14,11 @@ Upon Mesh reaches specified lenght in Mesh struct, therefore it is concluded, on
 OR 
 
 * Model End Struct
+
+
+# Face-Generation
+
+Face building formula is based on an incremental vertex sequence, that could be simiplified as: `(0, 1, 2)` `(1, 2, 3)` `(2, 3, 4)`...
 
 
 
