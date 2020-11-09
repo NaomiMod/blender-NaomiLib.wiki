@@ -90,7 +90,7 @@ To find target offset:`current Vertex Type B offset - ( FF FF FF F8 - Vertex Poi
 | Address         | Length (hex) | Description                                                  |
 | ----------------|--------------|------------------------------------------------------------- |
 | 0x0	          | 08           |  Vertex Type B                                               |
-| 0x0	          | 04           |  NaN value to detect Type B (XX XX **FF 5F** or XX XX **FE 5F**)  |
+| 0x0	          | 04           |  NaN value to detect Type B (XX XX **FF 5F** - XX XX **FB 5F**)  |
 | 0x4	          | 04           |  Vertex Pointer                                                |
 
 
