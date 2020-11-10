@@ -7,7 +7,7 @@ Each model is created by following this sequence:
 `Model Header` --> `Mesh Struct` -->
 `Polygon 1 Header` --> `Vertex 1 Struct` --> `Polygon 2 Header` --> `Vertex 2 Struct`...
 
-Upon Mesh reaches specified lenght in Mesh struct, therefore it is concluded, one of these scenarios will happen:
+Upon Mesh reaches specified length in Mesh struct, therefore it is concluded, one of these scenarios will happen:
 
 * New Mesh Struct is appended, with relative Polygon Headers and Vertex Structs following up.
 
@@ -28,11 +28,13 @@ Face building formula is based on incremental vertex sequence: `(0, 1, 2)` `(1, 
 
 | Address         | Length (hex) | Description                                                  |
 | ----------------|--------------| -------------------------------------------------------------|
-| 0x0             | 18           |  Model header                                                |
-| 0x0             | 08           |  Naomi Lib Magic: 01 00 00 00 **01** 00 00 00 *              | 
+| 0x00            | 18           |  Model header                                                |
+| 0x00            | 08           |  Naomi Lib Magic: 01 00 00 00 **01** 00 00 00 *              | 
 |                 |              |            Please note "01" at 0x4 could vary in 02-03-04-05 |
-| 0x8             | 08           |  ID 1                                                        |
-| 010             | 08           |  ID 2                                                        |
+| 0x08            | 04           |  Centroid of object, X Coordinate (Float)                    |
+| 0x0C            | 04           |  Centroid of object, Y Coordinate (Float)                    |
+| 0x10            | 04           |  Centroid of object, Z Coordinate (Float)                    |
+| 0x14            | 04           |  Bounding radius of object (Float)                           |
 
 
 
@@ -44,13 +46,19 @@ Face building formula is based on incremental vertex sequence: `(0, 1, 2)` `(1, 
 | 0x00            | 08           |  Mesh Rendering settings                                     |
 | 0x00            | 01           |  Ambient lighting            (2C use / 3C don't use)         |
 | 0x03            | 01           |  Transparency                ( 80 Don't use / 82 - 83 Use)   |
+| 0x08            | 01           |  Texture dimensions                                          |
+| 0x0F            | 01           |  Texture color format        (IRGB1555/ARGB1555/RGB565/IRGB4444/ARGB4444)  |
+| 0x10            | 04           |  Centroid of mesh, X Coordinate (Float)                      |
+| 0x14            | 04           |  Centroid of mesh, Y Coordinate (Float)                      |
+| 0x18            | 04           |  Centroid of mesh, Z Coordinate (Float)                      |
+| 0x1C            | 04           |  Bounding radius of mesh (Float)                             |
 | 0x20	          | 01           |  Texture number              (in PVR archive or mem offset)  | 
 | 0x28	          | 04           |  Light value                 (00 00 80 3F = normal )         |
 | 0x2C	          | 04	         |  Transparency value	        (00 00 80 3F = 100% opacity)    |
 | 0x30	          | 04           |  RED                         (00 00 80 3F = 100% )           |                                                   
 | 0x34	          | 04           |  GREEN                       (00 00 80 3F = Full )           |                      
 | 0x38	          | 04           |  BLUE                        (00 00 80 3F = Full )           |
-| 0x4C            | 04           |  Total Mesh Vertex data lenght                               |
+| 0x4C            | 04           |  Total Mesh Vertex data length                               |
 
 
 
