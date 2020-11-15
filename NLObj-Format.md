@@ -115,4 +115,4 @@ _______
 
 Notes:
 
-If you are using this for your projects, give due credits to Vincent!
+If you are using this for your projects, give due credits to Vincent, EgregiousGuy and The_Zocker160!
