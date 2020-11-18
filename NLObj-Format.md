@@ -46,19 +46,61 @@ Face building formula is based on incremental vertex sequence: `(0, 1, 2)` `(1, 
 | 0x00            | 08           |  Mesh Rendering settings                                     |
 | 0x00            | 01           |  Ambient lighting            (2C use / 3C don't use)         |
 | 0x03            | 01           |  Transparency                ( 80 Don't use / 82 - 83 Use)   |
-| 0x08            | 01           |  Texture dimensions                                          |
+| 0x08            | 01           |  Texture dimensions          (Check the table *)                                        |
 | 0x0F            | 01           |  Texture color format        (IRGB1555/ARGB1555/RGB565/IRGB4444/ARGB4444)  |
 | 0x10            | 04           |  Centroid of mesh, X Coordinate (Float)                      |
 | 0x14            | 04           |  Centroid of mesh, Y Coordinate (Float)                      |
 | 0x18            | 04           |  Centroid of mesh, Z Coordinate (Float)                      |
 | 0x1C            | 04           |  Bounding radius of mesh (Float)                             |
 | 0x20	          | 01           |  Texture number              (in PVR archive or mem offset)  | 
-| 0x28	          | 04           |  Light value                 (00 00 80 3F = normal )         |
-| 0x2C	          | 04	         |  Transparency value	        (00 00 80 3F = 100% opacity)    |
-| 0x30	          | 04           |  RED                         (00 00 80 3F = 100% )           |                                                   
-| 0x34	          | 04           |  GREEN                       (00 00 80 3F = Full )           |                      
-| 0x38	          | 04           |  BLUE                        (00 00 80 3F = Full )           |
+| 0x28	          | 04           |  Light value                 (Float)         |
+| 0x2C	          | 04	         |  Transparency value	        (Float)    |
+| 0x30	          | 04           |  RED                         (Float)           |                                                   
+| 0x34	          | 04           |  GREEN                       (Float)           |                      
+| 0x38	          | 04           |  BLUE                        (Float)           |
 | 0x4C            | 04           |  Total Mesh Vertex data length                               |
+
+# Texture Size Table:
+
+
+
+
+
+|      | Height|8	|16	|32	|64	|128	|256	|512	|1024  |  
+|------|-------|--------|-------|-------|-------|-------|-------|-------|------|
+|**Width**                | |  	 | | | | | | 
+|**8**		    |   |00	|01	|02	|03	|04	|05	|06	|07
+|**16**		    |   |08	|09	|0A	|OB	|OC	|OD	|OE	|OF
+|**32**		    |   |10	|11	|12	|13	|14	|15	|16	|17
+|**64**	             |  |18	|19	|1A	|1B	|1C	|1D	|1E	|1F
+|**128**		    |   |20	|21	|22	|23	|24	|25	|26	|27
+|**256**		    |   |28	|29	|2A	|2B	|2C	|2D	|2E	|2F
+|**512**		    |   |30	|31	|32	|33	|34	|35	|36	|37
+|**1024**		    |   |38	|39	|3A	|3B	|3C	|3D	|3E	|3F
+|**8**		    |   |40	|41	|42	|43	|44	|45	|46	|47
+|**16**		    |   |48	|49	|4A	|4B	|4C	|4D	|4E	|4F
+|**32**		    |   |50	|51	|52	|53	|54	|55	|56	|57
+|**64**		    |   |58	|59	|5A	|5B	|5C	|5D	|5E	|5F
+|**128**		    |   |60	|61	|62	|63	|64	|65	|66	|67
+|**256**		    |   |68	|69	|6A	|6B	|6C	|6D	|6E	|6F
+|**512**		    |   |70	|71	|72	|73	|74	|75	|76	|77
+|**1024**		    | |78	|79	|7A	|7B	|7C	|7D	|7E	|7F
+|**8**		    | |80	|81	|82	|83	|84	|85	|86	|87
+|**16**		    | |88	|89	|8A	|8B	|8C	|8D	|8E	|8F
+|**32**		    | |90	|91	|92	|93	|94	|95	|96	|97
+|**64**		    | |98	|99	|9A	|9B	|9C	|9D	|9E	|9F
+|**128**		    | |A0	|Al	|A2	|A3	|A4	|A5	|A6	|A7
+|**256**		    | |A8	|A9	|AA	|AB	|AC	|AD	|AE	|AF
+|**512**		    | |B0	|B1	|B2	|B3	|B4	|B5	|B6	|B7
+|**1024**		    | |B8	|B9	|BA	|BB	|BC	|BD	|BE	|BF
+|**8**		    | |CO	|CI	|C2	|C3	|C4	|C5	|C6	|C7
+|**16**		    | |C8	|C9	|CA	|CB	|CC	|CD	|CE	|CF
+|**32**		    | |DO	|DI	|D2	|D3	|D4	|D5	|D6	|D7
+|**64**		    | |D8	|D9	|DA	|DB	|DC	|DD	|DE	|DF
+|**128**		    | |E0	|E1	|E2	|E3	|E4	|E5	|E6	|E7
+|**256**		    | |E8	|E9	|EA	|EB	|EC	|ED	|EE	|EF
+|**512**		    | |F0	|FI	|F2	|F3	|F4	|F5	|F6	|F7
+|**1024**		    | |F8	|F9	|FA	|FB	|FC	|FD	|FE	|FF
 
 
 
