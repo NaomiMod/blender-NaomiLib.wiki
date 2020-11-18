@@ -1,7 +1,4 @@
-# Texture Size Table:
-
-
-
+Please note Height & Width refers to pixel size, values are in Hex
 
 
 |      | Height|8	|16	|32	|64	|128	|256	|512	|1024  |  
