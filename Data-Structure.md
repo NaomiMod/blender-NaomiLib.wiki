@@ -1,7 +1,3 @@
-
-
-#  Data Structure
-
 Each model is created by following this sequence:
 
 `Model Header` --> `Mesh Struct` -->
@@ -111,10 +107,3 @@ To find target offset:`current Vertex Type B offset - ( FF FF FF F8 - Vertex Poi
 | 0x0             | 08           |  Model End                                                   |
 | 0x0             | 04           |  00 00 00 00                                                 |
 | 0x2             | 04           |  Total Vertex of model                                       |
-
-
-_______
-
-Notes:
-
-If you are using this for your projects, give due credits to Vincent, EgregiousGuy and The_Zocker160!
